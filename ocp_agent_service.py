@@ -168,6 +168,11 @@ class AgentOCP:
 
     # Function to create the sizing agent with the specified model and tools
     def create_agent_skus(self):
+
+        vector_db_id = os.getenv("VECTOR_DB_ID_SKUS", "skus_rh_vector_db")
+
+        self.logger.info(f"Vector DB ID for SKUs: {vector_db_id}")
+        
         #initializing the agent
         self.agent_skus = Agent(
             client=self.client,
@@ -178,7 +183,7 @@ class AgentOCP:
             tools=[
                 {
                     "name": "builtin::rag/knowledge_search",
-                    "args": {"vector_db_ids": ["skus_rh_vector_db"]},
+                    "args": {"vector_db_ids": [vector_db_id]},
                 }
             ],
         )

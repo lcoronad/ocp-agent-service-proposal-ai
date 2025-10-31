@@ -32,7 +32,7 @@ python ocp_agent_service.py
 ```bash
 export USER=lcoronad
 export ORGANIZATION_QUAY=lcoronad
-export VERSION=1.0.0
+export VERSION=1.0.1
 ```
 
 ### Build imagen
