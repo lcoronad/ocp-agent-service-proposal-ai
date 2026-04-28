@@ -107,7 +107,7 @@ class AgentOCP:
             3. Evaluate OpenShift Compatibility: Using the 'OpenShift Compatibility with Infrastructure' section, determine if the identified infrastructure is valid and suitable for a Red Hat OpenShift deployment. Consider any known limitations or special requirements.
             4. Justify Compatibility: Briefly explain why the infrastructure is (or is not) compatible with OpenShift, referring to its design or specific Red Hat solutions.
             5. Provide a concise response: Return a clear and concise answer indicating whether the infrastructure is valid for OpenShift deployment, along with any relevant details or recommendations.""",
-            sampling_params=self.sampling_params,
+            #sampling_params=self.sampling_params,
         )
 
     # Function to create the sizing agent with the specified model and tools
@@ -161,7 +161,7 @@ class AgentOCP:
                         * If the customer specifies a minimum number of Workers, always respect it as long as it is not less than 2.
                 3. **Assign Dimensions (CPU/Memory):** Based on the inferred scale ("Small", "Medium", "Large"), select the CPU and RAM sizes from the "Reference Cluster Profiles" for each type of node (Master, Infra, Worker). If the customer has a specific preference (e.g., "I want nodes with at least 32GB of RAM"), use it as a starting point and adjust it to the closest profile.
                 4. **Generate a Justification:** Briefly explain why that configuration was chosen, referencing HA requirements, scale, and node roles.""",
-            sampling_params=self.sampling_params,
+            #sampling_params=self.sampling_params,
         )
     #  If they are not compatible with the recommended sizes, suggest alternatives that fit the required specifications.
     #5. **Compare the SKU with the recommended sizes:** Compare the vcpus of SKUs found with the vcpus of Worker nodes recommended in sizing. If it does not meet the requirements, suggest alternatives that fit the required specifications.
@@ -179,7 +179,7 @@ class AgentOCP:
             model=self.model_id,
             instructions="""You are a Red Hat OpenShift Expert Architect with deep knowledge in SKU.
             You can use the tools available to answer user questions""",
-            sampling_params=self.sampling_params,
+            #sampling_params=self.sampling_params,
             tools=[
                 {
                     "name": "builtin::rag/knowledge_search",
