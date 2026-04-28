@@ -167,7 +167,15 @@ class AgentOCP:
     # Function to create the sizing agent with the specified model and tools
     def create_agent_skus(self):
 
-        vector_db_id = os.getenv("VECTOR_DB_ID_SKUS", "skus_rh_vector_db")
+        vector_db_name = os.getenv("VECTOR_DB_NAME_SKUS", "skus_rh_vector_db")
+        vector_db_id = ""
+        vector_dbs = self.client.vector_stores.list()
+        for vector_db in vector_dbs:
+            if vector_db.name == vector_db_name:
+                vector_db_id = vector_db.id
+                break
+        if vector_db_id == "":
+            self.logger.error(f"Vector DB ID for SKUs: {vector_db_name} not found in the vector stores")
 
         self.logger.info(f"Vector DB ID for SKUs: {vector_db_id}")
         
