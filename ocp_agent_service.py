@@ -189,7 +189,6 @@ class AgentOCP:
                 {
                     "type": "file_search",
                     "vector_store_ids": [vector_db_id],
-                    "trust_remote_code": True,
                 }
             ],
         )
